@@ -19,13 +19,18 @@ public class PayrollClient {
 
     /** POST /api/v1/payroll-accounts */
     public void open(String employeeId, BigDecimal monthlySalary) {
-        // TODO 1A
-        throw new UnsupportedOperationException("TODO 1A");
+        Remote.call("payroll", () -> client.post()
+                .uri("/api/v1/payroll-accounts")
+                .body(new Account(employeeId, monthlySalary))
+                .retrieve()
+                .toBodilessEntity());
     }
 
     /** DELETE /api/v1/payroll-accounts/{employeeId} */
     public void close(String employeeId) {
-        // TODO 1B
-        throw new UnsupportedOperationException("TODO 1B");
+        Remote.call("payroll", () -> client.delete()
+                .uri("/api/v1/payroll-accounts/{employeeId}", employeeId)
+                .retrieve()
+                .toBodilessEntity());
     }
 }
